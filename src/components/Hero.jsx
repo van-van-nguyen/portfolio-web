@@ -27,46 +27,82 @@ const Hero = () => {
     visible: { y: 0, opacity: 1, transition: { duration: 0.8, ease: 'easeOut' } },
   };
 
+  // ----------------------------
+  // Auto-flipping avatar state
+  // ----------------------------
+  const [flipped, setFlipped] = useState(false);
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFlipped((prev) => !prev);
+    }, 4000); // flip every 4 seconds
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section
       id="hero"
       className="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-soft-blue via-white to-soft-yellow"
     >
-      {/* Background and avatar code stays unchanged */}
-
       <motion.div
         variants={containerVariants}
         initial="hidden"
         animate="visible"
         className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
       >
-        {/* Avatar */}
+        {/* ----------------------------
+            Auto-flip Avatar
+        ---------------------------- */}
         <motion.div variants={itemVariants} className="mb-8">
-          <motion.div
-            whileHover={{ scale: 1.05, rotate: 5 }}
-            className="w-32 h-32 mx-auto bg-gradient-to-br from-google-blue to-google-red rounded-full flex items-center justify-center soft-shadow-lg floating"
-          >
-            <span className="text-4xl font-bold text-white">V</span>
-          </motion.div>
+          <div className="relative w-48 h-48 mx-auto perspective-1000">
+            <motion.div
+              className="relative w-full h-full transition-transform duration-700 transform-style-preserve-3d"
+              animate={{ rotateY: flipped ? 180 : 0 }}
+              transition={{ duration: 0.8, ease: "easeInOut" }}
+            >
+              {/* Front side — Image */}
+              <div className="absolute inset-0 rounded-full overflow-hidden backface-hidden soft-shadow-lg">
+                <img
+                  src="/profile.jpg"
+                  alt="Profile"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Back side — Video */}
+              <div
+                className="absolute inset-0 rounded-full overflow-hidden backface-hidden soft-shadow-lg"
+                style={{ transform: "rotateY(180deg)" }}
+              >
+                <video
+                  src="/profile-video.mp4"
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                />
+              </div>
+            </motion.div>
+          </div>
         </motion.div>
 
-        {/* Static + typing line */}
+        {/* ----------------------------
+            Typing Hero Text
+        ---------------------------- */}
         <motion.div variants={itemVariants} className="mb-10">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-bold text-gray-800">
             <span className="mr-3">Xin chào, I </span>
             <span className="gradient-text">
-            <ReactTyped
-         strings={["am Van", "tell stories",  "manage products", "build AI tools"]}
-         typeSpeed={60}
-         backSpeed={40}
-         backDelay={1200}
-         loop={true} 
-/>
+              <ReactTyped
+                strings={["am Van", "build products",  "have fun"]}
+                typeSpeed={60}
+                backSpeed={40}
+                backDelay={1200}
+                loop={true} 
+              />
             </span>
           </h1>
         </motion.div>
-
-        {/* Scroll nudge stays unchanged */}
       </motion.div>
     </section>
   );

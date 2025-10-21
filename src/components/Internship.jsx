@@ -53,7 +53,7 @@ const Internship = () => {
             'Now, whenever I build something new, I focus on tight feedback loops — shipping early, testing often, and designing for real people.'
         }
       ],
-      loom: 'https://www.loom.com/embed/example1'
+      loom: 'https://www.loom.com/embed/4c5ca7ad2e8b4973ba9539c49c692630'
     },
   ];
 

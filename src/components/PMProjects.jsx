@@ -10,41 +10,43 @@ const PMProjects = () => {
   const projects = [
     {
       id: 1,
-      title: "E-Commerce Platform Redesign",
-      type: "Product Management",
-      period: "2023",
+      title: "Video-to-Quiz Maker",
+      type: "Full-Stack Development",
+      period: "2022 t0 present",
       color: "google-yellow",
-      bgColor: "soft-yellow",
-      link: "https://example.com/project1",
+      bgImage: "/project3.jpg",
+      link: "https://www.loom.com/share/2c5ea6b213a940de97ce157e5d6a0115?sid=e61c1f7f-a014-4f7e-acc8-5a383668a6b0",
       responses: {
-        objective: "To improve conversion rates and user satisfaction by redesigning the e-commerce platform's user experience.",
-        skills: "User research, A/B testing, data analysis, stakeholder management, product roadmap planning, UX design collaboration."
+        skills: "Automation (Google API (Form, Drive, Sheet), Python), Open Source ML (Hugging Face), GitHub, Cursor. ",
+        objective: " While running a Facebook page that shares e-learning materials and study hacks, I noticed that many parents enjoy downloading Google Drive folders full of English-learning videos -- usually taken from American TV shows or educational websites. But through conversations and comments, I realized they often struggle to keep their kids engaged; the children end up watching passively, and many parents don’t fully understand the content themselves. These Drives can contain anywhere from 10 to 300 short videos, which would take a huge amount of manual work to turn into something interactive. Plus, each quiz needs to be differentiated by purpose (vocabulary check, reflection, etc.) and by proficiency level. So, I built a service that automatically generates these quizzes, outputs them into a Google Sheet, and organizes everything back into Google Drive according to each quiz’s level and purpose…exactly how the parents want it.",
       }
     },
     {
       id: 2,
-      title: "Mobile App Development",
-      type: "Full-Stack Development",
-      period: "2022-2023",
+      title: "Data-driven Sustainability Game",
+      type: "UI/UX Design",
+      period: "2024",
+      bgImage: "/project2.jpg",
       color: "google-green",
       bgColor: "soft-green",
       link: "https://example.com/project2",
       responses: {
-        objective: "To create a mobile app that helps users manage their daily tasks efficiently while maintaining a delightful user experience.",
-        skills: "React Native, Node.js, MongoDB, Firebase, app store optimization, user testing, performance optimization."
+        skills: "Figma, UX/UI, Game Design, Educational Psychology, User Research.",
+        objective: "During a 24-hour NASA hackathon sprint, my team (a game designer, data analyst, and full-stack developer) and I (UI/UX designer) built an MVP game designed to serve as a virtual science lab for remote learners. The goal was to help students who couldn’t attend school in person learn about climate change and explore the natural world in their own local communities. My main contribution was designing a UI/UX prototype that was educational, intuitive, and gamified. I applied educational game design principles to merge addictive gameplay mechanics with learning pedagogies, creating an experience that motivates students to explore and learn rather than passively consume information.",
       }
     },
     {
       id: 3,
-      title: "Data Analytics Dashboard",
-      type: "Technical Product",
-      period: "2023",
+      title: "Impact Investing Classification Tool",
+      type: "Product Management / Full Stack",
+      period: "2025",
+      bgImage: "/project3.jpg",
       color: "google-red",
       bgColor: "soft-pink",
       link: "https://example.com/project3",
       responses: {
-        objective: "To create an intuitive dashboard that helps teams make data-driven decisions without needing technical expertise.",
-        skills: "Data visualization, SQL, Python, stakeholder interviews, product requirements, technical architecture, user training."
+        skills: "OpenAI API, Python, Data Pipelines, ESG Analytics, RESTful Integration, UI/UX for Data Tools, Stakeholder Management.",
+        objective: "During the summer, I made it a habit to connect with high-impact decision makers through workshop events in Vietnam. Over coffee with a social impact (ESG) manager at Dragon Capital Investment, she mentioned that her team lacked technical support to identify ESG criteria (Environmental, Social, and Governance) across the companies they invested in, something that consumed a huge amount of time. Since I had worked on a similar automation project before (though with fewer compliance guardrails), I pitched an idea and timeline for a classification tool. She invited me to their office to refine the use case with her team of analysts and economists. Together, we iterated on prompt design, aligned it with their internal ESG framework, and tested the model’s reliability. I built the backend connecting OpenAI’s API with a custom confidence scoring system and compliance safeguards, then deployed it for a pilot run analyzing the next batch of company reports. Beyond development, I took ownership of user adoption: running demos, gathering feedback, and ensuring the tool felt intuitive and trustworthy her non-technical users.",
       }
     }
   ];
@@ -90,15 +92,26 @@ const PMProjects = () => {
               whileHover={{ scale: 1.03, y: -4 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => setSelected(project)}
-              className={`text-left bg-white rounded-2xl p-5 soft-shadow hover:shadow-lg transition-shadow`}
+              className={`relative text-left bg-white rounded-2xl p-5 soft-shadow hover:shadow-lg transition-shadow overflow-hidden`}
+              style={{
+                backgroundImage: `url(${project.bgImage})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
             >
-              <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-${project.bgColor}`}>
-                <span className="text-gray-700">{project.type}</span>
-              </div>
-              <h3 className="mt-3 text-lg font-bold text-gray-800 line-clamp-2">{project.title}</h3>
-              <p className="text-sm text-gray-500 mt-1">{project.period}</p>
-              <div className="h-24 mt-3 rounded-xl bg-gray-100 flex items-center justify-center">
-                <span className="text-3xl">🎯</span>
+              {/* Overlay to darken and reduce opacity */}
+              <div className="absolute inset-0 bg-white/50 backdrop-blur-[1px]"></div>
+
+              {/* Content above overlay */}
+              <div className="relative z-10">
+                <div className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-${project.bgColor}`}>
+                  <span className="text-gray-700">{project.type}</span>
+                </div>
+                <h3 className="mt-3 text-lg font-bold text-gray-800 line-clamp-2">{project.title}</h3>
+                <p className="text-sm text-gray-500 mt-1">{project.period}</p>
+                <div className="h-24 mt-3 rounded-xl bg-gray-100/40 flex items-center justify-center">
+                  <span className="text-3xl">🎯</span>
+                </div>
               </div>
             </motion.button>
           ))}
@@ -129,16 +142,17 @@ const PMProjects = () => {
               </div>
 
               <div className="overflow-y-auto mt-6 pr-2 flex-1">
+
+                {/* Skills */}
+                  <div className="bg-warm-gray rounded-xl p-4 mb-4">
+                  <h4 className="text-base font-semibold text-gray-800">Skills</h4>
+                  <p className="text-gray-600">{selected.responses.skills}</p>
+                </div>
+
                 {/* Objective */}
                 <div className="bg-warm-gray rounded-xl p-4 mb-4">
                   <h4 className="text-base font-semibold text-gray-800">Objective</h4>
                   <p className="text-gray-600">{selected.responses.objective}</p>
-                </div>
-
-                {/* Skills */}
-                <div className="bg-warm-gray rounded-xl p-4 mb-4">
-                  <h4 className="text-base font-semibold text-gray-800">Skills</h4>
-                  <p className="text-gray-600">{selected.responses.skills}</p>
                 </div>
 
                 {/* External link button */}

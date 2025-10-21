@@ -41,39 +41,6 @@ const Blog = () => {
       bgColor: "soft-pink",
       link: "#"
     },
-    {
-      id: 4,
-      title: "The Future of Product Development",
-      excerpt: "My thoughts on how AI and new technologies will shape the way we build and manage products in the coming years.",
-      date: "September 2023",
-      readTime: "8 min read",
-      category: "Technology",
-      color: "google-yellow",
-      bgColor: "soft-yellow",
-      link: "#"
-    },
-    {
-      id: 5,
-      title: "Building Inclusive Products",
-      excerpt: "How I approach accessibility and inclusivity in product design, and why it's not just the right thing to do—it's good business.",
-      date: "August 2023",
-      readTime: "4 min read",
-      category: "Design",
-      color: "google-blue",
-      bgColor: "soft-blue",
-      link: "#"
-    },
-    {
-      id: 6,
-      title: "My Internship Journey: From Google to Microsoft",
-      excerpt: "A behind-the-scenes look at my experiences interning at two of the world's largest tech companies, and what I learned from each.",
-      date: "July 2023",
-      readTime: "9 min read",
-      category: "Career",
-      color: "google-green",
-      bgColor: "soft-green",
-      link: "#"
-    }
   ];
 
   const containerVariants = {
